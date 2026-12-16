@@ -147,7 +147,7 @@ class Text2ImageHelperService {
 	}
 
 	/**
-	 * Save image locally as jpg (to save space)
+	 * Save image locally in the format the provider returned
 	 * @param array<IImage>|null $iImages
 	 * @param string $imageGenId
 	 * @return void
@@ -171,31 +171,41 @@ class Text2ImageHelperService {
 		}
 
 
-		$quality = 90;
+		$jpegQuality = 90;
 		$n = 0;
 
 		foreach ($iImages as $iImage) {
-			$image = $iImage->resource();
+			$mimeType = $iImage->mimeType();
+			// IImage::data() compresses jpegs at the preview quality, too low for a stored original
+			if ($mimeType === 'image/jpeg') {
+				$resource = $iImage->resource();
+				$imageData = false;
+				if ($resource instanceof GdImage) {
+					ob_start();
+					imagejpeg($resource, null, $jpegQuality);
+					$imageData = ob_get_clean();
+				}
+			} else {
+				$imageData = $iImage->data() ?? false;
+			}
 
-			if (!($image instanceof GdImage)) {
-				$this->logger->warning('Image save error: could not retrieve image resource');
+			if ($imageData === false) {
+				$this->logger->warning('Image save error: could not retrieve image data');
 				continue;
 			}
 
-			ob_start();
-			imagejpeg($image, null, $quality);
-			$jpegData = ob_get_clean();
-			unset($image);
+			$extension = match ($mimeType) {
+				'image/jpeg' => 'jpg',
+				'image/gif' => 'gif',
+				'image/webp' => 'webp',
+				default => 'png',
+			};
 
-			if ($jpegData === false) {
-				continue;
-			}
-
-			$fileName = strval($imageGenId) . '_' . strval($n++) . '.jpg';
+			$fileName = strval($imageGenId) . '_' . strval($n++) . '.' . $extension;
 
 			try {
 				$newFile = $imageDataFolder->newFile($fileName);
-				$newFile->putContent($jpegData);
+				$newFile->putContent($imageData);
 			} catch (NotPermittedException|NotFoundException $e) {
 				$this->logger->warning('Image save error : ' . $e->getMessage(), ['app' => Application::APP_ID]);
 				continue;
@@ -360,7 +370,7 @@ class Text2ImageHelperService {
 	 * Get image based on imageFileNameId (imageGenId is used to prevent guessing image ids)
 	 * @param string $imageGenId
 	 * @param int $imageFileNameId
-	 * @return array{content-type: list{'image/jpeg'}, image: string}|array{processing: int}
+	 * @return array{content-type: list{string}, image: string}|array{processing: int}
 	 * @throws Exception
 	 */
 	public function getImage(string $imageGenId, int $imageFileNameId): array {
@@ -394,7 +404,7 @@ class Text2ImageHelperService {
 		// Return image content and type
 		return [
 			'image' => $imageContent,
-			'content-type' => ['image/jpeg'],
+			'content-type' => [$imageFile->getMimeType()],
 		];
 	}
 
