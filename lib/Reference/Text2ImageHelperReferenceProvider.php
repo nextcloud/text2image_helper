@@ -5,14 +5,16 @@
 
 namespace OCA\Text2ImageHelper\Reference;
 
-use Exception;
 use OC\Collaboration\Reference\ReferenceManager;
 use OCA\Text2ImageHelper\AppInfo\Application;
 use OCA\Text2ImageHelper\Db\ImageGenerationMapper;
 use OCA\Text2ImageHelper\Service\Text2ImageHelperService;
+use OCP\AppFramework\Db\DoesNotExistException;
+use OCP\AppFramework\Db\MultipleObjectsReturnedException;
 use OCP\Collaboration\Reference\ADiscoverableReferenceProvider;
 use OCP\Collaboration\Reference\IReference;
 use OCP\Collaboration\Reference\Reference;
+use OCP\Db\Exception as DbException;
 use OCP\IL10N;
 use OCP\IURLGenerator;
 
@@ -25,7 +27,7 @@ class Text2ImageHelperReferenceProvider extends ADiscoverableReferenceProvider {
 		private ReferenceManager $referenceManager,
 		private Text2ImageHelperService $text2ImageHelperService,
 		private ImageGenerationMapper $imageGenerationMapper,
-		private ?string $userId
+		private ?string $userId,
 	) {
 	}
 
@@ -77,7 +79,7 @@ class Text2ImageHelperReferenceProvider extends ADiscoverableReferenceProvider {
 
 		try {
 			$imageGeneration = $this->imageGenerationMapper->getImageGenerationOfImageGenId($imageGenId);
-		} catch (Exception $e) {
+		} catch (DbException|DoesNotExistException|MultipleObjectsReturnedException $e) {
 			$imageGeneration = null;
 		}
 
@@ -103,7 +105,6 @@ class Text2ImageHelperReferenceProvider extends ADiscoverableReferenceProvider {
 			$richObjectInfo,
 		);
 		return $reference;
-
 	}
 
 	/**
@@ -149,6 +150,5 @@ class Text2ImageHelperReferenceProvider extends ADiscoverableReferenceProvider {
 	public function invalidateUserCache(string $userId): void {
 		$this->referenceManager->invalidateCache($userId);
 	}
-
 
 }
