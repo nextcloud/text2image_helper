@@ -25,7 +25,7 @@ class Text2ImageHelperController extends Controller {
 		IRequest $request,
 		private Text2ImageHelperService $text2ImageHelperService,
 		private IInitialState $initialStateService,
-		private ?string $userId
+		private ?string $userId,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -115,8 +115,8 @@ class Text2ImageHelperController extends Controller {
 			$result = $this->text2ImageHelperService->getGenerationInfo($imageGenId, true);
 		} catch (Exception $e) {
 			$response = new DataResponse(['error' => $e->getMessage()], intval($e->getCode()));
-			if ($e->getCode() === Http::STATUS_BAD_REQUEST ||
-				$e->getCode() === Http::STATUS_UNAUTHORIZED) {
+			if ($e->getCode() === Http::STATUS_BAD_REQUEST
+				|| $e->getCode() === Http::STATUS_UNAUTHORIZED) {
 				// Throttle brute force attempts
 				$response->throttle(['action' => 'imageGenId']);
 			}
@@ -143,8 +143,8 @@ class Text2ImageHelperController extends Controller {
 			$this->text2ImageHelperService->setVisibilityOfImageFiles($imageGenId, $fileVisStatusArray);
 		} catch (Exception $e) {
 			$response = new DataResponse(['error' => $e->getMessage()], intval($e->getCode()));
-			if ($e->getCode() === Http::STATUS_BAD_REQUEST ||
-				$e->getCode() === Http::STATUS_UNAUTHORIZED) {
+			if ($e->getCode() === Http::STATUS_BAD_REQUEST
+				|| $e->getCode() === Http::STATUS_UNAUTHORIZED) {
 				// Throttle brute force attempts
 				$response->throttle(['action' => 'imageGenId']);
 			}
@@ -165,8 +165,8 @@ class Text2ImageHelperController extends Controller {
 			$this->text2ImageHelperService->notifyWhenReady($imageGenId);
 		} catch (Exception $e) {
 			$response = new DataResponse(['error' => $e->getMessage()], intval($e->getCode()));
-			if ($e->getCode() === Http::STATUS_BAD_REQUEST ||
-				$e->getCode() === Http::STATUS_UNAUTHORIZED) {
+			if ($e->getCode() === Http::STATUS_BAD_REQUEST
+				|| $e->getCode() === Http::STATUS_UNAUTHORIZED) {
 				// Throttle brute force attempts
 				$response->throttle(['action' => 'imageGenId']);
 			}

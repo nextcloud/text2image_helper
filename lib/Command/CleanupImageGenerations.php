@@ -17,7 +17,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 class CleanupImageGenerations extends Command {
 	public function __construct(
 		private CleanUpService $cleanUpService,
-		private IConfig $config
+		private IConfig $config,
 	) {
 		parent::__construct();
 	}
@@ -54,8 +54,8 @@ class CleanupImageGenerations extends Command {
 			return 1;
 		}
 
-		$output->writeln('Deleted ' . $cleanedUp['deleted_generations'] .
-			' idle generations and ' . $cleanedUp['deleted_files'] . ' files.');
+		$output->writeln('Deleted ' . $cleanedUp['deleted_generations']
+			. ' idle generations and ' . $cleanedUp['deleted_files'] . ' files.');
 		if ($cleanedUp['file_deletion_errors']) {
 			$output->writeln('Deletion of ' . $cleanedUp['file_deletion_errors'] . ' generations failed.');
 			return 1;

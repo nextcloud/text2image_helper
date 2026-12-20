@@ -18,7 +18,7 @@ class CleanupImageGenerations extends TimedJob {
 		ITimeFactory $time,
 		private ImageGenerationMapper $imageGenerationMapper,
 		private LoggerInterface $logger,
-		private CleanUpService $cleanUpService
+		private CleanUpService $cleanUpService,
 	) {
 		parent::__construct($time);
 		$this->setInterval(60 * 60 * 24);
@@ -32,7 +32,6 @@ class CleanupImageGenerations extends TimedJob {
 		} catch (Exception $e) {
 			$this->logger->debug('Cleanup job for image generations failed: ' . $e->getMessage());
 		}
-		
 
 		return;
 	}

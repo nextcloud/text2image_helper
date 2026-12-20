@@ -24,7 +24,7 @@ class CleanUpService {
 		private ImageGenerationMapper $imageGenerationMapper,
 		private Text2ImageHelperService $text2ImageHelperService,
 		private IAppData $appData,
-		private IConfig $config
+		private IConfig $config,
 	) {
 
 	}
@@ -56,7 +56,6 @@ class CleanUpService {
 			throw new Exception('Image data folder could not be accessed');
 		}
 
-
 		$deletedFiles = 0;
 		$deletionErrors = 0;
 
@@ -70,12 +69,10 @@ class CleanUpService {
 			}
 		}
 
-		$this->logger->debug('Deleted ' . $deletedFiles . ' files associated with ' . $cleanedUp['deleted_generations'] .
-			' idle generations. Failed to delete ' . $deletionErrors . ' files.');
+		$this->logger->debug('Deleted ' . $deletedFiles . ' files associated with ' . $cleanedUp['deleted_generations']
+			. ' idle generations. Failed to delete ' . $deletionErrors . ' files.');
 
 		return ['deleted_files' => $deletedFiles, 'file_deletion_errors' => $deletionErrors, 'deleted_generations' => $cleanedUp['deleted_generations']];
-
 	}
-
 
 }

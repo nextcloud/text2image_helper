@@ -14,7 +14,7 @@ use OCP\Settings\ISettings;
 class Admin implements ISettings {
 	public function __construct(
 		private IConfig $config,
-		private IInitialState $initialStateService
+		private IInitialState $initialStateService,
 	) {
 	}
 
@@ -27,7 +27,6 @@ class Admin implements ISettings {
 			'max_generation_idle_time',
 			strval(Application::DEFAULT_MAX_GENERATION_IDLE_TIME)
 		) ?: Application::DEFAULT_MAX_GENERATION_IDLE_TIME);
-
 
 		$adminConfig = [
 			'max_generation_idle_time' => $maxGenerationIdleTime,

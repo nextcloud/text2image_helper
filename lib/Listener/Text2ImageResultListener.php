@@ -31,7 +31,7 @@ class Text2ImageResultListener implements IEventListener {
 	public function __construct(
 		private Text2ImageHelperService $text2ImageService,
 		private ImageGenerationMapper $imageGenerationMapper,
-		private LoggerInterface $logger
+		private LoggerInterface $logger,
 	) {
 	}
 
@@ -62,7 +62,6 @@ class Text2ImageResultListener implements IEventListener {
 		}
 
 		if ($event instanceof TaskFailedEvent) {
-
 
 			$this->logger->warning('Image generation task failed: ' . $imageGenId);
 			//TODO: Notify user of error

@@ -23,7 +23,6 @@ class ImageFileName extends Entity implements \JsonSerializable {
 	/** @var bool */
 	protected $hidden;
 
-
 	public function __construct() {
 		$this->addType('generation_id', 'int');
 		$this->addType('file_name', 'string');

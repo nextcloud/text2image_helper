@@ -39,7 +39,6 @@ class ImageGeneration extends Entity implements \JsonSerializable {
 	/** @var int */
 	protected $expGenTime;
 
-
 	public function __construct() {
 		$this->addType('image_gen_id', 'string');
 		$this->addType('prompt', 'string');

@@ -16,7 +16,6 @@ class StaleGeneration extends Entity implements \JsonSerializable {
 	/** @var string */
 	protected $imageGenId;
 
-
 	public function __construct() {
 		$this->addType('image_gen_id', 'string');
 

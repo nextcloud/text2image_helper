@@ -22,7 +22,7 @@ class ImageGenerationMapper extends QBMapper {
 	public function __construct(
 		IDBConnection $db,
 		private ImageFileNameMapper $imageFileNameMapper,
-		private StaleGenerationMapper $staleGenerationMapper
+		private StaleGenerationMapper $staleGenerationMapper,
 	) {
 		parent::__construct($db, 't2ih_generations', ImageGeneration::class);
 	}

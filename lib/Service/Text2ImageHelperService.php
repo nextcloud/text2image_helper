@@ -13,7 +13,6 @@ use OCA\Text2ImageHelper\Db\ImageFileNameMapper;
 use OCA\Text2ImageHelper\Db\ImageGenerationMapper;
 use OCA\Text2ImageHelper\Db\PromptMapper;
 use OCA\Text2ImageHelper\Db\StaleGenerationMapper;
-
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;
 use OCP\AppFramework\Http;
@@ -65,7 +64,7 @@ class Text2ImageHelperService {
 		private IAppData $appData,
 		private IURLGenerator $urlGenerator,
 		private INotificationManager $notificationManager,
-		private IL10N $l10n
+		private IL10N $l10n,
 	) {
 	}
 
@@ -90,7 +89,7 @@ class Text2ImageHelperService {
 		$promptTask = new Task($prompt, Application::APP_ID, $nResults, $this->userId, $imageGenId);
 
 		$this->textToImageManager->runOrScheduleTask($promptTask);
-		
+
 		$taskExecuted = false;
 
 		/** @var IImage[]|null $images */
@@ -169,7 +168,6 @@ class Text2ImageHelperService {
 			$this->logger->error('Image save error: image generation not found in db');
 			return;
 		}
-
 
 		$quality = 90;
 		$n = 0;

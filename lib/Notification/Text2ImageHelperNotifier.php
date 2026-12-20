@@ -16,7 +16,7 @@ use OCP\Notification\INotifier;
 class Text2ImageHelperNotifier implements INotifier {
 	public function __construct(
 		private IURLGenerator $urlGenerator,
-		private IL10N $il10n
+		private IL10N $il10n,
 	) {
 
 	}

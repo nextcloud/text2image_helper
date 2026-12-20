@@ -42,8 +42,6 @@ class StaleGenerationMapper extends QBMapper {
 		return $this->findEntity($qb);
 	}
 
-
-
 	/**
 	 * @param string $imageGenId
 	 * @return array

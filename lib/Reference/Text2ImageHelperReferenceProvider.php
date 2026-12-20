@@ -25,7 +25,7 @@ class Text2ImageHelperReferenceProvider extends ADiscoverableReferenceProvider {
 		private ReferenceManager $referenceManager,
 		private Text2ImageHelperService $text2ImageHelperService,
 		private ImageGenerationMapper $imageGenerationMapper,
-		private ?string $userId
+		private ?string $userId,
 	) {
 	}
 
@@ -103,7 +103,6 @@ class Text2ImageHelperReferenceProvider extends ADiscoverableReferenceProvider {
 			$richObjectInfo,
 		);
 		return $reference;
-
 	}
 
 	/**
@@ -149,6 +148,5 @@ class Text2ImageHelperReferenceProvider extends ADiscoverableReferenceProvider {
 	public function invalidateUserCache(string $userId): void {
 		$this->referenceManager->invalidateCache($userId);
 	}
-
 
 }
